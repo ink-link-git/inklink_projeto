@@ -135,7 +135,21 @@ body.area-cliente {
     display: block;
 }
 
-.cli-usuario { min-width: 0; }
+.cli-usuario { min-width: 0; flex: 1; }
+
+/* Botão "Sair" no rodapé da barra lateral */
+.cli-sair {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.cli-sair:hover { text-decoration: underline; }
+
+/* Versão do "Sair" dentro do menu: só no celular */
+.cli-nav .cli-nav-sair { display: none; }
 
 .cli-usuario strong {
     display: block;
@@ -227,6 +241,7 @@ body.area-cliente {
     .cli-nav { flex-direction: row; flex-wrap: wrap; padding: 16px 15px; }
     .cli-nav a { height: 34px; }
     .cli-rodape { display: none; }
+    .cli-nav .cli-nav-sair { display: flex; }
     .cli-cabecalho { padding: 24px 20px 20px; }
     .cli-conteudo { padding: 24px 20px 40px; }
 }
