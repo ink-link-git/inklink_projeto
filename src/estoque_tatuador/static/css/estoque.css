@@ -49,3 +49,14 @@
 .estoque-compra-acoes { display: flex; gap: 10px; margin-top: 8px; }
 .estoque-compra-acoes button { padding: 14px 22px; border-radius: 0; letter-spacing: 1px; }
 #btnCompra { border-radius: 0; letter-spacing: 1px; margin-bottom: 8px; padding: 12px 18px; }
+
+/* Editar quantidade de um item da listagem */
+.estoque-item { flex-wrap: wrap; }
+.estoque-direita { display: flex; align-items: center; gap: 18px; }
+.estoque-editar { padding: 8px 14px; border-radius: 0; letter-spacing: 1px; font-size: .7rem; }
+.estoque-edicao { flex-basis: 100%; display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 16px; padding-top: 16px; border-top: 1px solid #2A2A2A; }
+.estoque-edicao[hidden] { display: none; }
+.estoque-edicao label { color: #888; font-size: .75rem; letter-spacing: 1.5px; margin-right: 6px; }
+.estoque-edicao .chip-step { background: #1E1E1E; border: 1px solid #2A2A2A; }
+.estoque-edicao .chip-qtd { width: 64px; }
+.estoque-edicao button[type=submit], .estoque-edicao .edicao-cancelar { padding: 10px 18px; border-radius: 0; letter-spacing: 1px; font-size: .75rem; }
