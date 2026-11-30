@@ -34,6 +34,8 @@
                     <a href="{{ rota_cliente('tatuadores_cliente.lista', 'tatuadores') }}" class="{{ 'ativo' if ativo == 'tatuadores' }}"><span class="icone">✦</span>Tatuadores</a>
                     <a href="{{ rota_cliente('agendamento_cliente.tela_agendamentos_cliente', 'agendamentos') }}" class="{{ 'ativo' if ativo == 'agendamentos' }}"><span class="icone">◫</span>Agendamentos</a>
                     <a href="{{ rota_cliente('configuracoes_cliente.configuracoes', 'configuracoes') }}" class="{{ 'ativo' if ativo == 'configuracoes' }}"><span class="icone">&#9881;&#xFE0E;</span>Configurações</a>
+                    {# Só aparece no celular, onde o rodapé da barra lateral fica escondido. #}
+                    <a href="{{ url_for('login_cliente.logout_cliente') }}" class="cli-nav-sair"><span class="icone">⏻</span>Sair</a>
                 </nav>
             </div>
 
@@ -49,6 +51,7 @@
                     <strong>{{ nome_cliente }}</strong>
                     <span>{{ cliente.email if cliente else '' }}</span>
                 </div>
+                <a href="{{ url_for('login_cliente.logout_cliente') }}" class="cli-sair">Sair</a>
             </div>
         </aside>
 
