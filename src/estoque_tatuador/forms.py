@@ -145,6 +145,24 @@ def registrar_compra(id_tatuador, item_id, novo, quantidade_texto, data_texto):
     return True, f"Compra registrada: +{quantidade} em {item['nome']}."
 
 
+def editar_quantidade(id_tatuador, item_id, quantidade_texto):
+    """Corrige a quantidade em estoque de um item (ex.: erro ao registrar um uso)."""
+    try:
+        quantidade = int((quantidade_texto or "").strip())
+    except ValueError:
+        return False, "Informe uma quantidade válida."
+    if not 0 <= quantidade <= 100000:
+        return False, "A quantidade precisa estar entre 0 e 100000."
+
+    itens = {i["id"]: i for i in listar_itens(id_tatuador)}  # só itens do próprio tatuador
+    item = itens.get(item_id)
+    if not item:
+        return False, "Material inválido."
+
+    supabase.table("estoque_item").update({"quantidade": quantidade}).eq("id", item_id).eq("id_tatuador", id_tatuador).execute()
+    return True, f"Estoque de {item['nome']} corrigido para {quantidade}."
+
+
 def registrar_uso(id_tatuador, cliente, data_sessao, quantidades):
     """quantidades: {id_item: qtd}. Valida tudo, baixa o estoque e grava o histórico."""
     cliente = (cliente or "").strip()

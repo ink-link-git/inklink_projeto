@@ -58,7 +58,20 @@
     {% for i in lista %}
     <div class="estoque-item {{ 'baixo' if i.baixo }}">
         <div><strong>{{ i.nome }}</strong>{% if i.baixo %}<small>⚠ Estoque baixo</small>{% endif %}</div>
-        <div class="estoque-qtd">{{ i.quantidade }}<span>{{ i.rotulo }}</span></div>
+        <div class="estoque-direita">
+            <div class="estoque-qtd">{{ i.quantidade }}<span>{{ i.rotulo }}</span></div>
+            <button type="button" class="btn-dark estoque-editar" aria-label="Corrigir quantidade de {{ i.nome }}">EDITAR</button>
+        </div>
+        <form method="post" action="{{ url_for('estoque_tatuador.editar', item_id=i.id) }}" class="estoque-edicao" hidden>
+            <label for="edit_qtd_{{ i.id }}">CORRIGIR QUANTIDADE</label>
+            <span class="chip-step">
+                <button type="button" class="step-btn" data-passo="-1" aria-label="Diminuir">−</button>
+                <input type="number" id="edit_qtd_{{ i.id }}" class="chip-qtd edicao-qtd" name="quantidade" min="0" max="100000" value="{{ i.quantidade }}" required>
+                <button type="button" class="step-btn" data-passo="1" aria-label="Aumentar">+</button>
+            </span>
+            <button type="submit" class="btn-red">SALVAR</button>
+            <button type="button" class="btn-dark edicao-cancelar">CANCELAR</button>
+        </form>
     </div>
     {% endfor %}
     {% endfor %}
@@ -112,5 +125,6 @@
 
 {% block scripts %}
 {% if aba == 'uso' %}<script src="{{ url_for('estoque_tatuador.static', filename='js/estoque.js') }}"></script>{% endif %}
-{% if aba == 'listagem' %}<script src="{{ url_for('estoque_tatuador.static', filename='js/compra.js') }}"></script>{% endif %}
+{% if aba == 'listagem' %}<script src="{{ url_for('estoque_tatuador.static', filename='js/compra.js') }}"></script>
+<script src="{{ url_for('estoque_tatuador.static', filename='js/editar.js') }}"></script>{% endif %}
 {% endblock %}

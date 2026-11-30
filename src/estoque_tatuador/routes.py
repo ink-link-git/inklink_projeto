@@ -1,6 +1,6 @@
 from flask import Blueprint, flash, redirect, render_template, request, url_for
 
-from estoque_tatuador.forms import agrupar_por_categoria, CATEGORIAS, listar_clientes, listar_historico, listar_itens, registrar_compra, registrar_uso
+from estoque_tatuador.forms import agrupar_por_categoria, CATEGORIAS, editar_quantidade, listar_clientes, listar_historico, listar_itens, registrar_compra, registrar_uso
 from shared.auth import tatuador_logado, tatuador_required
 
 bp = Blueprint(
@@ -82,5 +82,17 @@ def comprar():
     except Exception as exc:
         print(">>> ERRO AO REGISTRAR COMPRA (rodou o 06_estoque_compra.sql?):", exc)
         ok, mensagem = False, "Erro ao registrar a compra. Tente novamente."
+    flash(mensagem, "success" if ok else "danger")
+    return redirect(url_for("estoque_tatuador.estoque", aba="listagem"))
+
+
+@bp.route("/tatuador/estoque/<int:item_id>/editar", methods=["POST"])
+@tatuador_required
+def editar(item_id):
+    try:
+        ok, mensagem = editar_quantidade(tatuador_logado()["id"], item_id, request.form.get("quantidade"))
+    except Exception as exc:
+        print(">>> ERRO AO EDITAR QUANTIDADE DO ESTOQUE:", exc)
+        ok, mensagem = False, "Erro ao corrigir o estoque. Tente novamente."
     flash(mensagem, "success" if ok else "danger")
     return redirect(url_for("estoque_tatuador.estoque", aba="listagem"))
