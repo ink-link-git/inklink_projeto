@@ -4,7 +4,7 @@ Sistema web de gerenciamento e agendamento para **tatuadores autônomos**, que c
 
 🔗 **Acesse o projeto online:** [inklink-projeto.vercel.app](https://inklink-projeto.vercel.app)
 
-> Trabalho de Conclusão de Curso (TCC) — Turma 3DS-N.
+> Trabalho de Conclusão de Curso (TCC) — Turma 3º DS (Desenolvimento de sistemas)- ETEC SJC
 
 ---
 
