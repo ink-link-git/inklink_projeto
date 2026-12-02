@@ -7,7 +7,14 @@
 {% macro card(item) %}
 <div class="card {{ 'card-inativo' if item.status == 'CANCELADO' }}">
     <div class="card-header">
-        <h2>{{ item.nome_cliente }}</h2>
+        <div class="cliente-id">
+            {% if item.avatar_cliente %}
+                <img src="{{ item.avatar_cliente }}" alt="Foto de {{ item.nome_cliente }}" class="cliente-foto">
+            {% else %}
+                <div class="cliente-foto cliente-inicial" aria-hidden="true">{{ item.inicial_cliente }}</div>
+            {% endif %}
+            <h2>{{ item.nome_cliente }}</h2>
+        </div>
         <span class="badge {{ item.status | lower }}">{{ item.status | capitalize }}</span>
     </div>
 

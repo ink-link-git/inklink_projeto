@@ -1,4 +1,5 @@
 from gestao_anamnese.db import supabase
+from shared.utils import inicial
 
 # Perguntas de sim/não da ficha. O texto é o que aparece na tela e no resumo do tatuador.
 PERGUNTAS = [
@@ -116,15 +117,17 @@ def buscar_ficha_do_tatuador(id_tatuador, id_agendamento):
 
     cliente = (
         supabase.table("cliente")
-        .select("nome, telefone, email")
+        .select("nome, telefone, email, avatar_url")
         .eq("auth_id", agendamento.get("cliente_auth_id"))
         .limit(1)
         .execute()
     )
     ficha = supabase.table("anamnese").select("*").eq("agendamento_id", id_agendamento).limit(1).execute()
+    dados_cliente = cliente.data[0] if cliente.data else {}
+    dados_cliente["inicial"] = inicial(dados_cliente.get("nome"))
     return (
         agendamento,
-        cliente.data[0] if cliente.data else {},
+        dados_cliente,
         ficha.data[0] if ficha.data else None,
     )
 
@@ -145,11 +148,11 @@ def listar_fichas_do_tatuador(id_tatuador):
 
     clientes = (
         supabase.table("cliente")
-        .select("auth_id, nome")
+        .select("auth_id, nome, avatar_url")
         .in_("auth_id", list({a["cliente_auth_id"] for a in agendamentos if a.get("cliente_auth_id")}))
         .execute()
     )
-    nomes = {c["auth_id"]: c["nome"] for c in clientes.data or []}
+    dados_clientes = {c["auth_id"]: c for c in clientes.data or []}
 
     fichas = (
         supabase.table("anamnese")
@@ -160,7 +163,10 @@ def listar_fichas_do_tatuador(id_tatuador):
     por_agendamento = {f["agendamento_id"]: f for f in fichas.data or []}
 
     for item in agendamentos:
-        item["nome_cliente"] = nomes.get(item.get("cliente_auth_id")) or "Cliente"
+        cliente = dados_clientes.get(item.get("cliente_auth_id")) or {}
+        item["nome_cliente"] = cliente.get("nome") or "Cliente"
+        item["avatar_cliente"] = cliente.get("avatar_url") or ""
+        item["inicial_cliente"] = inicial(item["nome_cliente"])
         item["ficha"] = por_agendamento.get(item["id"])
         item["alertas"] = alertas_da_ficha(item["ficha"]) if item["ficha"] else []
     return agendamentos
