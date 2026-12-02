@@ -402,3 +402,30 @@ body {
         opacity: 0.08;
     }
 }
+
+/* Foto de perfil do cliente (Minha Agenda e Fichas de Anamnese) */
+.cliente-id { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.cliente-cabecalho { display: flex; align-items: center; gap: 16px; }
+
+.cliente-foto {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+.cliente-foto-grande { width: 64px; height: 64px; }
+
+/* Cliente sem foto: círculo com a inicial do nome */
+.cliente-inicial {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #D31235;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.cliente-foto-grande.cliente-inicial { font-size: 1.5rem; }

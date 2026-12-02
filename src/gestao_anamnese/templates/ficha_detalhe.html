@@ -6,10 +6,17 @@
 
 {% block conteudo %}
 <header class="content-header">
-    <div class="header-titles">
-        <span class="breadcrumb">SAÚDE</span>
-        <h1>{{ cliente.nome or 'Cliente' }}</h1>
-        <p class="texto-suave">{{ agendamento | quando }}{% if cliente.telefone %} · {{ cliente.telefone }}{% endif %}</p>
+    <div class="cliente-cabecalho">
+        {% if cliente.avatar_url %}
+            <img src="{{ cliente.avatar_url }}" alt="Foto de {{ cliente.nome or 'cliente' }}" class="cliente-foto cliente-foto-grande">
+        {% else %}
+            <div class="cliente-foto cliente-foto-grande cliente-inicial" aria-hidden="true">{{ cliente.inicial }}</div>
+        {% endif %}
+        <div class="header-titles">
+            <span class="breadcrumb">SAÚDE</span>
+            <h1>{{ cliente.nome or 'Cliente' }}</h1>
+            <p class="texto-suave">{{ agendamento | quando }}{% if cliente.telefone %} · {{ cliente.telefone }}{% endif %}</p>
+        </div>
     </div>
     <div class="header-actions">
         <a href="{{ url_for('gestao_anamnese.fichas_tatuador') }}" class="btn-outline">← FICHAS</a>

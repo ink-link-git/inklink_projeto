@@ -1,7 +1,7 @@
 from datetime import date, datetime, timedelta
 
 from agendamento_tatuador.db import supabase
-from shared.utils import parse_data_hora, quando
+from shared.utils import inicial, parse_data_hora, quando
 
 DURACAO_PADRAO = 120  # minutos, usado quando a sessão não tem duração definida
 DURACOES = [60, 90, 120, 150, 180, 240, 300, 360, 480]
@@ -24,7 +24,7 @@ def _clientes_por_id(ids):
         return {}
     resposta = (
         supabase.table("cliente")
-        .select("auth_id, nome, telefone, email")
+        .select("auth_id, nome, telefone, email, avatar_url")
         .in_("auth_id", ids)
         .execute()
     )
@@ -59,6 +59,8 @@ def listar_agendamentos(id_tatuador):
         item["status"] = _status(item)
         item["nome_cliente"] = cliente.get("nome") or "Cliente"
         item["telefone_cliente"] = cliente.get("telefone")
+        item["avatar_cliente"] = cliente.get("avatar_url") or ""
+        item["inicial_cliente"] = inicial(item["nome_cliente"])
         item["referencias"] = referencias.get(item["id"], [])
         item["quando"] = quando(item)
         item["dia"] = _dia_do_item(item)

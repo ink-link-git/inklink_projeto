@@ -20,6 +20,11 @@
 <div class="fichas-lista">
     {% for s in sessoes %}
     <a class="ficha-item" href="{{ url_for('gestao_anamnese.ficha_do_agendamento', id_agendamento=s.id) }}">
+        {% if s.avatar_cliente %}
+            <img src="{{ s.avatar_cliente }}" alt="Foto de {{ s.nome_cliente }}" class="cliente-foto">
+        {% else %}
+            <div class="cliente-foto cliente-inicial" aria-hidden="true">{{ s.inicial_cliente }}</div>
+        {% endif %}
         <div class="ficha-item-info">
             <strong>{{ s.nome_cliente }}</strong>
             <span>{{ s.data_hora | datahora }}</span>

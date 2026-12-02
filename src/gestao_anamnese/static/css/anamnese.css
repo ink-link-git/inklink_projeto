@@ -16,7 +16,7 @@
 }
 
 .ficha-item:hover { border-color: #D31235; }
-.ficha-item-info { display: flex; flex-direction: column; gap: 4px; }
+.ficha-item-info { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
 .ficha-item-info strong { color: #fff; font-size: 0.95rem; }
 .ficha-item-info span { color: #888888; font-size: 0.8rem; }
 .ficha-item-info .ficha-alerta { color: #fbbf24; }
