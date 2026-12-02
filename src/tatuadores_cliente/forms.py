@@ -63,7 +63,9 @@ def _ficha(t, miniaturas=None, estilos=None):
         "nome": nome,
         "iniciais": ((partes[0][:1] if partes else "?") + (partes[1][:1] if len(partes) > 1 else "")).upper(),
         "especialidade": (t.get("especialidade") or "").strip(),
-        "foto_url": t.get("foto_url") or None,
+        # A foto do tatuador fica na coluna 'avatar_url' (cadastro e Meu Perfil do tatuador).
+        # 'foto_url' é só um nome antigo, mantido como reserva.
+        "foto_url": t.get("avatar_url") or t.get("foto_url") or None,
         "endereco": (t.get("endereco") or "").strip(),
         "miniaturas": (miniaturas or {}).get(t["id_tatuador"], []),
         "tags": _tags(t.get("especialidade"), (estilos or {}).get(t["id_tatuador"], [])),
@@ -81,7 +83,7 @@ def listar_fichas():
 
     Só sai daqui o que pode ser público: nome, especialidade, foto, endereço e
     miniaturas do portfólio. CPF, e-mail e telefone NUNCA vão para a tela.
-    'foto_url' e 'endereco' são colunas opcionais (database/migracoes/05_tatuador_perfil.sql).
+    'avatar_url' e 'endereco' são colunas opcionais da tabela tatuador.
     """
     resposta = supabase.table("tatuador").select("*").order("nome").execute()
     tatuadores = resposta.data or []
